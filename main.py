@@ -52,7 +52,8 @@ def main():
                     "List of movies with matching keywords:\n%s",
                     suggested_movies
                 )
-
+                return
+            
             case _:
                 logger.warning("Invalid input provided.")
                 return
@@ -63,11 +64,11 @@ def main():
 
         # Get movie recommendation based on movie liked
         recommendations = recommender.get_recommendations(movie)
-        logger.info(recommendations.round(1))
+        print(recommendations.to_markdown(tablefmt="grid"))
 
         # Plot recommendation graph
         plot_graph = recommender.plot_recommendations(movie,recommendations)
-        print(plot_graph)
+        logger.info(plot_graph)
     
     except Exception as e:
         logger.error(f"Unwanted error appeared: {e}")

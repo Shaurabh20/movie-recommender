@@ -2,6 +2,10 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 import logging
+import warnings  # <--- 1. Add this import
+
+# 2. Add this line to hide the expected division-by-zero warnings
+warnings.filterwarnings('ignore', category=RuntimeWarning)
 
 class MovieRecommender:
     def __init__(self,movies_dataset):
@@ -22,7 +26,7 @@ class MovieRecommender:
             columns='title',
             values='rating'
         )
-        print("Engine ready!")
+        self.logger.debug("Engine ready!")
     
     def get_recommendations(self, movie_name, min_reviews=50,top_n=10):
         """Returns top_n similar movies based on Pearosn correlation."""
@@ -52,6 +56,9 @@ class MovieRecommender:
             ascending=[False, False, False]
         )
 
+        # Format the rating to precision 1 
+        corr_data['rating'] = corr_data['rating'].round(1)
+        
         # Return top_n values
         return corr_data.iloc[1:top_n+1]
 
